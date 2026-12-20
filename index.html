@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shalu's Falafel - Authentic Middle Eastern Street Food</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #388e3c;
+      --secondary: #c8e6c9;
+      --accent: #a5d6a7;
+      --light: #e8f5e9;
+      --dark: #2e7d32;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background: var(--light);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(var(--primary), 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      font-weight: 400;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--primary), var(--dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 2rem;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--dark);
+      padding: 0.8rem 2rem;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #d4b298;
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    /* Menu */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .menu-item {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .menu-item h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+
+    .menu-item p {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .menu-item .price {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    /* Contact */
+    .contact {
+      background: var(--primary);
+      color: var(--white);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .contact h2 {
+      margin-bottom: 1rem;
+    }
+
+    .contact p {
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    .contact form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact input,
+    .contact textarea {
+      padding: 0.8rem;
+      border: none;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+
+    .contact button {
+      padding: 0.8rem 1.5rem;
+      background: var(--accent);
+      color: var(--dark);
+      border: none;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .contact button:hover {
+      background: #d4b298;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: var(--accent);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 4rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="logo">Shalu's Falafel</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <h1>Authentic Middle Eastern<br>Street Food</h1>
+      <p>Fresh falafel, hummus, and traditional dishes made with love since 2024.</p>
+      <a href="#menu" class="btn">View Menu</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="section-header">
+      <h2>About Shalu's Falafel</h2>
+      <p>Since 2024, we've been serving authentic falafel sandwiches and traditional Middle Eastern dishes made from the freshest ingredients.</p>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>At Shalu's Falafel, we believe in preserving the traditions of Middle Eastern street food while using the highest quality ingredients. Our falafel balls are hand-made daily using dried chickpeas, fresh herbs, and a secret blend of spices passed down through generations.</p>
+        <p>Located in the heart of the city, we've become a favorite spot for locals and visitors alike who crave authentic, flavorful, and healthy Middle Eastern cuisine.</p>
+      </div>
+      <div>
+        <!-- Fallback image - can be replaced with your own image during deployment -->
+<div class="about-image" style="background: linear-gradient(135deg, var(--light), #e8f5e9); display: flex; align-items: center; justify-content: center; height: 200px; border-radius: 8px; color: var(--dark); font-style: italic;">
+  Falafel platter
+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="section" id="menu">
+    <div class="section-header">
+      <h2>Our Menu</h2>
+      <p>Traditional flavors with fresh ingredients</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <h3>Classic Falafel Sandwich</h3>
+        <p>Golden falafel balls in pita with tahini, tomatoes, cucumbers, and pickles</p>
+        <p class="price">$8.99</p>
+      </div>
+      <div class="menu-item">
+        <h3>Falafel Plate</h3>
+        <p>Three falafel balls with hummus, tabbouleh, rice, and salad</p>
+        <p class="price">$12.99</p>
+      </div>
+      <div class="menu-item">
+        <h3>Hummus Platter</h3>
+        <p>Creamy hummus with olive oil, chickpeas, and fresh pita</p>
+        <p class="price">$7.99</p>
+      </div>
+      <div class="menu-item">
+        <h3>Shawarma Wrap</h3>
+        <p>Marinated chicken or falafel with tahini sauce and vegetables</p>
+        <p class="price">$9.49</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div>
+      <h2>Contact Us</h2>
+      <p>Visit us at 123 Main Street, or call us to place an order:</p>
+      <p>📞 (555) 123-4567</p>
+      <p>⏰ Open Daily: 11 AM - 9 PM</p>
+      <form>
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="Your email" required>
+        <textarea rows="3" placeholder="Your message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 Shalu's Falafel. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
